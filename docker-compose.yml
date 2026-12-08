@@ -55,7 +55,7 @@ services:
       - ./docker/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
   predictor:
       build:
-        context: .
+        context: https://github.com/Abrorbek19/superset.git#main
         dockerfile: predictor/Dockerfile
       container_name: superset_predictor
       env_file:
