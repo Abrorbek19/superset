@@ -5,3 +5,5 @@ __pycache__/
 docker/.env
 docker/.env-local
 .env
+.venv/
+model.pkl

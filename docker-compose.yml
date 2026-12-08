@@ -53,7 +53,17 @@ services:
     volumes:
       - db_home:/var/lib/postgresql/data
       - ./docker/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
-
+  predictor:
+      build:
+        context: .
+        dockerfile: predictor/Dockerfile
+      container_name: superset_predictor
+      env_file:
+        - path: docker/.env
+          required: true
+      depends_on:
+        - db
+      restart: unless-stopped
   superset:
     env_file:
       - path: docker/.env # default
