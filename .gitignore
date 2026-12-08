@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+# haqiqiy parollar gitga chiqmaydi, namuna: .env.example
+docker/.env
+docker/.env-local
+.env
