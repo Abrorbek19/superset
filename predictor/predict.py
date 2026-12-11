@@ -46,11 +46,19 @@ def make_prediction():
     result["predicted_at"] = pd.Timestamp.now()
     return result
 
+def save_orders(engine):
+    df = pd.read_csv("data/US_Regional_Sales_Data.csv", encoding="utf-8-sig", thousands=",")
+    df.columns = [c.strip().replace(" ", "_").lstrip("_").lower() for c in df.columns]
+    for col in ["procureddate", "orderdate", "shipdate", "deliverydate"]:
+        df[col] = pd.to_datetime(df[col], format="%d/%m/%y")
+    df["revenue"] = df["order_quantity"] * df["unit_price"] * (1 - df["discount_applied"])
+    df["profit"] = df["revenue"] - df["order_quantity"] * df["unit_cost"]
+    df.to_sql("sales_orders", engine, if_exists="replace", index=False)
 
 def save_to_postgres(result):
     engine = create_engine(f"postgresql+psycopg2://{USER}:{PASSWORD}@{HOST}:{PORT}/{DB}")
     result.to_sql("sales_forecast", engine, if_exists="replace", index=False)
-
+    save_orders(engine)
 
 # Avtomatik: har INTERVAL soniyada o'zi qayta ishlaydi
 while True:
