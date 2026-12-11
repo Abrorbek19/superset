@@ -58,6 +58,8 @@ services:
         context: https://github.com/Abrorbek19/superset.git#main
         dockerfile: predictor/Dockerfile
       container_name: superset_predictor
+      environment:
+        EXAMPLES_DB: sales
       env_file:
         - path: docker/.env
           required: true
