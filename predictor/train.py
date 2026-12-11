@@ -12,6 +12,9 @@ df["revenue"] = df["Order Quantity"] * df["Unit Price"] * (1 - df["Discount Appl
 monthly = df.groupby(df["OrderDate"].dt.to_period("M").dt.to_timestamp())["revenue"].sum().reset_index()
 monthly.columns = ["month", "revenue"]
 
+# Birinchi oy (2018-05) to'liq emas: faqat 1 kunlik 8 ta buyurtma. Uni tashlab yuboramiz.
+monthly = monthly.iloc[1:].reset_index(drop=True)
+
 # 3. Feature: oy tartib raqami (t)
 monthly["t"] = range(len(monthly))
 

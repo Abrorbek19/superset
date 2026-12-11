@@ -25,6 +25,9 @@ def make_prediction():
     monthly = df.groupby(df["OrderDate"].dt.to_period("M").dt.to_timestamp())["revenue"].sum().reset_index()
     monthly.columns = ["month", "actual_revenue"]
 
+    # Birinchi oy (2018-05) to'liq emas: faqat 1 kunlik 8 ta buyurtma. Uni tashlab yuboramiz.
+    monthly = monthly.iloc[1:].reset_index(drop=True)
+
     # 3. O'tgan oylar uchun model nima deb o'ylagani
     monthly["t"] = range(len(monthly))
     monthly["predicted_revenue"] = model.predict(monthly[["t"]])
